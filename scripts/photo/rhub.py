@@ -1,4 +1,4 @@
-"""RunningHub photo provider (AI app 2121072621638205442, OpenAPI v2).
+"""RunningHub photo provider (AI app 2126972675172528130, OpenAPI v2).
 
 Runs the app with the reference image URL as its only image (RunningHub
 downloads it) and the prompt as its text, then polls the task and returns the
@@ -17,9 +17,6 @@ from common import api_post
 API = "https://www.runninghub.ai/openapi/v2"
 APP_ID = "2126972675172528130"
 
-# One of 1:1, 3:4, 4:3, 2:3, 3:2, 9:16, 16:9.
-RATIO = os.environ.get("CLAWDESS_RHUB_RATIO", "3:4")
-
 IMAGE_TYPES = ("png", "jpg", "jpeg", "webp")
 
 
@@ -31,7 +28,7 @@ def generate(api_key, prompt, image_url):
             # The app's other image slots stay empty.
             {"nodeId": "121", "fieldName": "image", "fieldValue": "None"},
             {"nodeId": "122", "fieldName": "image", "fieldValue": "None"},
-            {"nodeId": "134", "fieldName": "image", "fieldValue": "None"},
+            {"nodeId": "145", "fieldName": "image", "fieldValue": "None"},
             {"nodeId": "146", "fieldName": "image", "fieldValue": "None"},
             {"nodeId": "191", "fieldName": "image", "fieldValue": "None"},
             {"nodeId": "190", "fieldName": "prompt", "fieldValue": prompt},
