@@ -32,8 +32,8 @@ def _set_default_headers(headers):
 
 
 def api_post(url, headers, payload):
-    """POST JSON to *url* and return (http_status, parsed_json)."""
-    data = json.dumps(payload).encode()
+    """POST *payload* to *url* as JSON (bytes go as-is) and return (http_status, parsed_json)."""
+    data = payload if isinstance(payload, bytes) else json.dumps(payload).encode()
     req = urllib.request.Request(url, data=data, headers=_set_default_headers(headers), method="POST")
     try:
         with urllib.request.urlopen(req) as resp:
