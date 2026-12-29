@@ -45,7 +45,7 @@ def generate(api_key, prompt, image_url):
             {"nodeId": "462", "fieldName": "megapixels", "fieldValue": "0.4"},
             {"nodeId": "462", "fieldName": "aspect_ratio", "fieldValue": "9:16 (Portrait Widescreen)"},
             # The app defaults to 30 seconds. Each CLI prompt covers 15 seconds.
-            {"nodeId": "804", "fieldName": "value", "fieldValue": "15"},
+            {"nodeId": "804", "fieldName": "value", "fieldValue": "30"},
             {"nodeId": "813", "fieldName": "lora_name", "fieldValue": "MysticXXX-ref2va-V4.safetensors"},
             {"nodeId": "813", "fieldName": "strength_model", "fieldValue": "0.4000000000000001"},
             {"nodeId": "817", "fieldName": "lora_name", "fieldValue": "HMNSFW-AIO-V2.5.safetensors"},
