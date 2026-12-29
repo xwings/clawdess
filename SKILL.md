@@ -42,7 +42,7 @@ Photo, video, and voice jobs can take 30 seconds to 15+ minutes. The CLI polls a
 - Let polling continue while the server returns queued/waiting/processing statuses.
 - Do not resubmit unless the script exits with an error, the provider returns `FAILED`/`ERROR`, or the user asks to stop.
 - If the user asks whether it is done, report the latest status line.
-- A multi-part video renders its parts one after another, so a 30-second video takes about twice as long as a 15-second one. The CLI prints `part n/N` progress lines.
+- A multi-part video renders its parts one after another, so a 30-second video takes about twice as long as a 30-second one. The CLI prints `part n/N` progress lines.
 
 ## Photo
 
@@ -119,12 +119,12 @@ python3 {baseDir}/scripts/clawdess.py photo \
 
 ## Video
 
-A video is a short movie scene, not a selfie clip. An unseen film camera covers her from several angles while she moves, handles props, and talks to the viewer, who stays off-screen. Use every second: constant action, dense dialogue, and 3–5 shots in each 15 seconds.
+A video is a short movie scene, not a selfie clip. An unseen film camera covers her from several angles while she moves, handles props, and talks to the viewer, who stays off-screen. Use every second: constant action, dense dialogue, and 3–5 shots in each 30 seconds.
 
 ### Length and Parts
 
-- Every provider call renders **exactly 15 seconds**, and the CLI has no duration flag. Write each prompt for exactly 15 seconds; a different number in the prompt does not change the length.
-- One part (15 seconds) is the default. For a longer video, use one part per 15 seconds, rounded up: 30 seconds is 2 parts, 45 seconds is 3, 60 seconds is 4. If the requested length is not a multiple of 15, tell the user it will be rounded up (20 seconds becomes 30). Ask before going past 4 parts; every part adds render time and cost.
+- Every provider call renders **exactly 30 seconds**, and the CLI has no duration flag. Write each prompt for exactly 30 seconds; a different number in the prompt does not change the length.
+- One part (30 seconds) is the default. For a longer video, use one part per 30 seconds, rounded up: 30 seconds is 2 parts, 45 seconds is 3, 60 seconds is 4. If the requested length is not a multiple of 30, tell the user it will be rounded up (20 seconds becomes 30). Ask before going past 4 parts; every part adds render time and cost.
 - Pass one `--prompt` per part, in story order. The CLI renders part 1 from `--image`, starts every later part from the previous part's last frame, merges all parts with ffmpeg, and prints one `MEDIA:` file.
 - The video model sees only one part's prompt and start frame. Make every prompt complete on its own: start it with `Part n of N`, repeat the Cast, Set, Look, and Voice and sound blocks word for word, and open part 2 onward on the exact moment the previous part ended.
 
