@@ -1,11 +1,10 @@
-"""RunningHub video provider (AI app 2104429390825304066, OpenAPI v2).
+"""RunningHub MiniMax H3 video provider (OpenAPI v2).
 
-Runs the app with the source image URL as the first frame (RunningHub
-downloads it) and the prompt as its text, then polls the task and returns the
-first video result URL. A local file, such as the previous part's last frame,
-is uploaded first and its download URL goes to the app instead.
+Runs the app with one reference image and a custom prompt, then polls the
+task and returns the first video result URL. Local images, including the
+previous part's last frame, are uploaded first.
 
-Docs: https://www.runninghub.ai/runninghub-api-doc-en/
+Docs: https://www.runninghub.ai/comfy/call-api/api-detail/2131456911152250881?apiType=4
 """
 
 import json
@@ -18,7 +17,7 @@ from urllib.parse import quote, urlsplit, urlunsplit
 from common import api_post, local_path
 
 API = "https://www.runninghub.ai/openapi/v2"
-APP_ID = "2104429390825304066"
+APP_ID = "2131456911152250881"
 
 VIDEO_TYPES = ("mp4", "mov", "m4v", "webm", "mkv")
 
@@ -32,20 +31,31 @@ def generate(api_key, prompt, image_url):
 
     payload = {
         "nodeInfoList": [
-            {"nodeId": "37", "fieldName": "image", "fieldValue": image_url},
-            {"nodeId": "47", "fieldName": "value", "fieldValue": "0.5"},
-            {"nodeId": "75", "fieldName": "value", "fieldValue": "15"},
-            {"nodeId": "41", "fieldName": "prompt", "fieldValue": prompt},
-            {"nodeId": "124", "fieldName": "unet_name", "fieldValue": "minimax_h3_hybrid_fl2va_ref2va_b25-49-int8_r.safetensors"},
-            {"nodeId": "81", "fieldName": "lora_name", "fieldValue": "MysticXXX_MMH3-V4.safetensors"},
-            {"nodeId": "81", "fieldName": "strength_model", "fieldValue": "0.4000000000000001"},
-            # Keep the space before ".safetensors": it matches the LoRA's name on RunningHub.
-            {"nodeId": "107", "fieldName": "lora_name", "fieldValue": "HMNSFW-AIO-V2.5 .safetensors"},
-            {"nodeId": "107", "fieldName": "strength_model", "fieldValue": "0.5000000000000001"},
-            {"nodeId": "120", "fieldName": "lora_name", "fieldValue": "H3_Motion_BoosterV2.safetensors"},
-            {"nodeId": "120", "fieldName": "strength_model", "fieldValue": "0"},
-            {"nodeId": "80", "fieldName": "text", "fieldValue": "dynv2,"},
-            {"nodeId": "101", "fieldName": "value", "fieldValue": "false"},
+            {"nodeId": "438", "fieldName": "image", "fieldValue": image_url},
+            # Clear unused references so the app doesn't include its sample images or audio.
+            {"nodeId": "435", "fieldName": "image", "fieldValue": "None"},
+            {"nodeId": "437", "fieldName": "image", "fieldValue": "None"},
+            {"nodeId": "439", "fieldName": "image", "fieldValue": "None"},
+            {"nodeId": "431", "fieldName": "image", "fieldValue": "None"},
+            {"nodeId": "429", "fieldName": "image", "fieldValue": "None"},
+            {"nodeId": "841", "fieldName": "audio", "fieldValue": "None"},
+            {"nodeId": "842", "fieldName": "audio", "fieldValue": "None"},
+            {"nodeId": "456", "fieldName": "text", "fieldValue": prompt},
+            {"nodeId": "824", "fieldName": "value", "fieldValue": "true"},  # Prompt optimization
+            {"nodeId": "462", "fieldName": "megapixels", "fieldValue": "0.4"},
+            {"nodeId": "462", "fieldName": "aspect_ratio", "fieldValue": "9:16 (Portrait Widescreen)"},
+            # The app defaults to 30 seconds. Each CLI prompt covers 15 seconds.
+            {"nodeId": "804", "fieldName": "value", "fieldValue": "15"},
+            {"nodeId": "813", "fieldName": "lora_name", "fieldValue": "MysticXXX-ref2va-V4.safetensors"},
+            {"nodeId": "813", "fieldName": "strength_model", "fieldValue": "0.4000000000000001"},
+            {"nodeId": "817", "fieldName": "lora_name", "fieldValue": "HMNSFW-AIO-V2.5.safetensors"},
+            {"nodeId": "817", "fieldName": "strength_model", "fieldValue": "0.5000000000000001"},
+            {"nodeId": "815", "fieldName": "lora_name", "fieldValue": "H3_Motion_BoosterV2.safetensors"},
+            {"nodeId": "815", "fieldName": "strength_model", "fieldValue": "0.6000000000000001"},
+            {"nodeId": "816", "fieldName": "text", "fieldValue": "dynv2,"},
+            {"nodeId": "894", "fieldName": "value", "fieldValue": "true"},  # MP4 output
+            {"nodeId": "899", "fieldName": "lora_name", "fieldValue": "H3_Motion_BoosterV2.safetensors"},
+            {"nodeId": "899", "fieldName": "strength_model", "fieldValue": "0"},
         ],
         "instanceType": "default",
         "usePersonalQueue": "false",
