@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 DEFAULT_PROVIDERS = {
     "photo": "FAL",
-    "video": "FAL",
+    "video": "RHUB",
     "voice": "ALIYUN",
 }
 
@@ -44,7 +44,7 @@ def build_parser():
         "-p",
         required=True,
         action="append",
-        help="Prompt for one 15-second part; repeat for a longer video "
+        help="Prompt for one part (30 seconds with RHUB, 15 with XAI); repeat for a longer video "
         "(each part continues from the previous part's last frame, then all parts are merged)",
     )
     p_video.add_argument("--image", "-i", required=True, help="Source image URL or local path (first frame of part 1)")

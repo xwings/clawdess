@@ -1,6 +1,6 @@
 """Video provider registry and orchestration.
 
-Every provider renders one fixed 15-second part. A longer video passes one
+Each provider call renders one part of fixed length. A longer video passes one
 prompt per part: each part starts from the previous part's last frame, and
 ffmpeg merges the parts into a single MP4.
 """
@@ -31,7 +31,7 @@ def run_video(args):
     if not api_key:
         sys.exit("Error: --api or CLAWDESS_VIDEO_API required.")
 
-    provider_name = (args.provider or "FAL").upper()
+    provider_name = (args.provider or "RHUB").upper()
     if provider_name not in PROVIDERS:
         sys.exit(f"Unknown video provider: {provider_name}. Available: {', '.join(PROVIDERS)}")
 

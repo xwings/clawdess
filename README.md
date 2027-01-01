@@ -8,7 +8,7 @@ clawdess is more than just a girlfriend. It's the perfect digital companion. Exp
 ## Features
 
 - **Photo** — AI-edited selfies from a reference image
-- **Video** — Cinematic image-to-video scenes with dialogue; 15 seconds per part, longer videos chained and merged
+- **Video** — Cinematic 30-second image-to-video scenes whose dialogue picks up from the chat; longer videos are chained and merged
 - **Voice** — Text-to-speech voice messages
 
 All media can be delivered to WhatsApp, Telegram, Discord, Slack, Signal, and MS Teams via [OpenClaw](https://github.com/openclaw/openclaw).
@@ -25,7 +25,7 @@ git clone https://github.com/xwings/clawdess ~/.openclaw/skills/clawdess
 
 - Python 3
 - [OpenClaw](https://github.com/openclaw/openclaw) agent
-- [ffmpeg](https://ffmpeg.org/) (with ffprobe) for videos longer than 15 seconds
+- [ffmpeg](https://ffmpeg.org/) (with ffprobe) for videos with more than one part
 
 ### API Keys
 
@@ -36,6 +36,8 @@ export CLAWDESS_PHOTO_API="your-photo-api-key"
 export CLAWDESS_VIDEO_API="your-video-api-key"
 export CLAWDESS_VOICE_API="your-voice-api-key"
 ```
+
+Each key must belong to the provider you use. The defaults are FAL for photos, RunningHub for videos, and Aliyun for voice.
 
 Alternatively, pass them per-command with `--api`.
 
@@ -48,15 +50,15 @@ python3 scripts/clawdess.py photo \
   --image "https://example.com/reference.png" \
   --channel discord --target "CHANNEL_ID"
 
-# Generate a 15-second video scene from an image
+# Generate a 30-second video scene from an image
 python3 scripts/clawdess.py video \
-  --prompt "Part 1 of 1, 15 seconds, one continuous scene. ..." \
+  --prompt "Part 1 of 1, 30 seconds, one continuous scene. ..." \
   --image "https://example.com/photo.png"
 
-# Generate a 30-second video: one --prompt per 15-second part
+# Generate a 60-second video: one --prompt per 30-second part
 python3 scripts/clawdess.py video \
-  --prompt "Part 1 of 2, 15 seconds, one continuous scene. ..." \
-  --prompt "Part 2 of 2, 15 seconds, one continuous scene. ..." \
+  --prompt "Part 1 of 2, 30 seconds, one continuous scene. ..." \
+  --prompt "Part 2 of 2, 30 seconds, one continuous scene. ..." \
   --image "https://example.com/photo.png"
 
 # Generate and send a voice message
@@ -67,7 +69,7 @@ python3 scripts/clawdess.py voice \
 
 The `--channel` and `--target` flags are optional — omit them to generate media without sending.
 
-Each video provider call renders one 15-second part. For a longer video, pass one `--prompt` per part: every part starts from the previous part's last frame, and ffmpeg merges the parts into one MP4 in `~/.openclaw/media/clawdess/`. Zipped provider results are unpacked automatically.
+Each video `--prompt` renders one part: 30 seconds with RHUB, 15 seconds with XAI. For a longer video, pass one `--prompt` per part: every part starts from the previous part's last frame, and ffmpeg merges the parts into one MP4 in `~/.openclaw/media/clawdess/`. Zipped provider results are unpacked automatically.
 
 ## Providers
 
@@ -76,7 +78,8 @@ Each video provider call renders one 15-second part. For a longer video, pass on
 | Photo | FAL | Bytedance Seedream 4.5 | Yes |
 | Photo | HUOSHANYUN | Doubao Seedream 4.5 | |
 | Photo | XAI | Grok Imagine Image | |
-| Video | FAL | Wan v2.2 | Yes |
+| Video | RHUB | MiniMax H3 (RunningHub) | Yes |
+| Video | FAL | Wan v2.2 | |
 | Video | XAI | Grok Imagine Video | |
 | Voice | ALIYUN | Qwen3-TTS-Flash | Yes |
 | Voice | ELEVENLABS | Eleven Multilingual v2 | |
@@ -103,6 +106,11 @@ Create a `.py` file in the corresponding `scripts/photo/`, `scripts/video/`, or 
 ## Project Structure
 
 ```
+SKILL.md               # Agent entry point: shared rules, picks the guide to read
+references/
+  photo.md             # Photo prompts
+  video.md             # 30-second video scripts and prompts
+  voice.md             # Voice notes
 scripts/
   clawdess.py          # CLI entry point
   common.py            # Shared helpers (API calls, OpenClaw send, polling)
@@ -112,6 +120,7 @@ scripts/
     xai.py
   video/               # Video providers
     fal.py
+    rhub.py
     xai.py
   voice/               # Voice providers
     aliyun.py
